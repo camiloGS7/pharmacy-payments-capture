@@ -1,0 +1,30 @@
+# Credentials: must NEVER reach the repository.
+.env
+*.env
+.env.*
+!.env.example
+!*.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+
+# Raw email dumps (obtener_correo_nequi.py): they contain real customer names.
+correo_nequi_crudo.html
+*.eml
+
+# Data exports: may contain real payments or customer names.
+*.csv
+*.xlsx
+*.xls
+
+# Logs and OS noise
+*.log
+.DS_Store
+Thumbs.db
