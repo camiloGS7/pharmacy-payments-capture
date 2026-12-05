@@ -20,20 +20,11 @@ This project turns the inbox into a database and gives the counter one screen th
 
 ```mermaid
 flowchart LR
-    A["Customer pays by QR<br/>(Bre-B / Nequi)"] --> B["Nequi notification email"]
-    B --> C["Gmail inbox"]
-    C -- "IMAP IDLE (push)" --> D["Python listener<br/>escuchar_pagos.py"]
-    D -- "parse HTML, INSERT<br/>UNIQUE(transaction no.)" --> E[("Postgres<br/>Neon")]
-    E --> F["Node.js / Express API"]
-    F --> G["React dashboard<br/>(desktop + mobile)"]
-
-    subgraph Railway
-        D
-        F
-        G
-    end
-
-    H["Nightly reconciliation<br/>reconciliar.py"] -. "backfill missed emails" .-> E
+    A["Customer pays by QR<br/>(Bre-B / Nequi)"] --> B["Nequi notification<br/>email in Gmail"]
+    B -- "IMAP IDLE<br/>(push)" --> C["Python listener<br/>escuchar_pagos.py<br/>· Railway ·"]
+    C -- "parse + INSERT<br/>UNIQUE(txn no.)" --> D[("Postgres<br/>· Neon ·")]
+    D --> E["Express API<br/>+ React dashboard<br/>· Railway ·"]
+    F["Nightly reconciliation<br/>reconciliar.py"] -. "backfill" .-> D
 ```
 
 | Component | What it does | Tech |
