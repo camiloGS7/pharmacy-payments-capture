@@ -6,7 +6,7 @@ parsea, y guarda en Neon los que falten. Pensado para correr repetidamente
 Mira TODOS los correos de la ventana, leidos y no leidos. Lo que decide si un
 pago ya se registro es la base de datos (el UNIQUE en numero_transaccion), no
 la bandera de leido de Gmail: esa bandera cambia sola cada vez que abres una
-notificacion en el celular, y fiarse de ella dejaba pagos sin registrar.
+notificacion en el celular, y fiarse de ella dejaria pagos sin registrar.
 
 Requiere tres variables (no hay credenciales escritas aqui):
     GMAIL_ACCOUNT        -> tu correo de gmail
@@ -104,9 +104,10 @@ def buscar_correos_recientes(conexion):
 
     A proposito NO se filtra por UNSEEN. La bandera de leido de Gmail no es
     nuestra: la cambias tu cada vez que abres una notificacion en el celular.
-    Usarla como marca de "ya procesado" costo 18 pagos sin registrar en un
-    solo dia -- los que se abrieron en el telefono antes de que corriera el
-    script quedaban invisibles para siempre.
+    Usarla como marca de "ya procesado" no sirve: en las pruebas con
+    transferencias reales, cualquier notificacion abierta en el telefono antes
+    de que corriera el script quedaba marcada como leida y el script la
+    saltaba, asi que esos pagos se habrian perdido.
 
     La marca real de "ya procesado" es la base de datos, via el UNIQUE en
     numero_transaccion. Eso si es nuestro y nadie mas lo toca.
