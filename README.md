@@ -37,7 +37,7 @@ flowchart LR
 
 ### Design decisions worth calling out
 
-- **Idempotent by design.** Duplicates are prevented by a `UNIQUE` constraint on the bank's transaction number, never by Gmail's read flag. An early version used `UNSEEN` and lost 18 payments in a single day, because staff opened the notifications on their phones before the script ran. Now the listener, the cron job and the reconciliation can all run at once without double-counting.
+- **Idempotent by design.** Duplicates are prevented by a `UNIQUE` constraint on the bank's transaction number, never by Gmail's read flag. An early version used `UNSEEN`. Testing with real transfers showed that any notification opened on a phone before the script ran was marked as read and skipped, so real payments would have been lost. Now the listener, the cron job and the reconciliation can all run at once without double-counting.
 - **Three layers of capture.** Push (IMAP IDLE, within seconds), periodic polling (minutes), and nightly reconciliation (days). If one layer is down, the next one catches up.
 - **A connection that doesn't go quiet.** Gmail drops long IDLE sessions without warning, so the listener re-opens IDLE every 10 minutes and does a full inbox check each time. It uses a 60-second socket timeout and exponential backoff on reconnect (30 s up to 5 min).
 - **Fail loudly on unknown emails.** Known non-sale notifications (e.g. outgoing transfers) are skipped by subject, one by one. Any other email that doesn't parse makes the run exit with an error, so a change in Nequi's email template shows up right away instead of silently dropping sales.
